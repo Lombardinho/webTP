@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>WebTP MyInstants</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <p class="eyebrow">Toca no computador</p>
+        <h1>MyInstants</h1>
+      </div>
+      <p id="status">Carregando painel…</p>
+    </header>
+
+    <form id="search-form">
+      <input id="query" type="search" value="meme" placeholder="Buscar sons" autocomplete="off" />
+      <button type="submit">Buscar</button>
+    </form>
+
+    <nav class="tabs" aria-label="Listas">
+      <button type="button" data-tab="search" class="active">Busca</button>
+      <button type="button" data-tab="trending">Em alta</button>
+      <button type="button" data-tab="recent">Recentes</button>
+      <button type="button" data-tab="best">Melhores</button>
+    </nav>
+
+    <main id="grid"></main>
+    <p id="empty" hidden>Nenhum som encontrado.</p>
+
+    <footer>
+      <button type="button" id="more" hidden>Carregar mais</button>
+      <small>Sons listados a partir do MyInstants. O áudio sai nas caixas do PC, não no tablet.</small>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "webtp-myinstants",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plugin Touch Portal que mostra sons do MyInstants e toca no computador",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js --standalone",
+    "start:tp": "node src/index.js",
+    "test": "node --test tests/*.test.js",
+    "pack": "node scripts/pack.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

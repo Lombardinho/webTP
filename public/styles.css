@@ -1,0 +1,149 @@
+:root {
+  color-scheme: dark;
+  --bg: #101216;
+  --panel: #1a1f27;
+  --ink: #f4f1ea;
+  --muted: #b7b0a4;
+  --accent: #f5a623;
+  --accent-ink: #1a1204;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: radial-gradient(circle at top, #2a2418, var(--bg) 42%);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.85rem;
+}
+
+header,
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.45rem;
+}
+
+.eyebrow,
+small,
+#status,
+#empty {
+  color: var(--muted);
+}
+
+.eyebrow {
+  margin: 0 0 0.15rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.7rem;
+}
+
+#status,
+#empty {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+form,
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+}
+
+input,
+button {
+  font: inherit;
+  border: 0;
+}
+
+input {
+  flex: 1;
+  min-height: 48px;
+  border-radius: 999px;
+  padding: 0 1rem;
+  background: var(--panel);
+  color: var(--ink);
+}
+
+button {
+  min-height: 48px;
+  border-radius: 999px;
+  padding: 0 1rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.tabs {
+  overflow-x: auto;
+}
+
+.tabs button {
+  background: var(--panel);
+  color: var(--ink);
+  flex: 1;
+  min-width: 7rem;
+}
+
+.tabs button.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+#grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
+  gap: 0.7rem;
+}
+
+.sound {
+  aspect-ratio: 1;
+  border-radius: 1.1rem;
+  background: radial-gradient(circle at 30% 25%, #ffe08a, var(--accent) 58%, #c77800);
+  color: var(--accent-ink);
+  padding: 0.7rem;
+  display: flex;
+  align-items: flex-end;
+  text-align: left;
+  line-height: 1.15;
+  box-shadow: inset 0 -10px 18px rgb(0 0 0 / 18%);
+}
+
+.sound.playing {
+  outline: 3px solid #fff;
+  transform: scale(0.98);
+}
+
+footer {
+  align-items: center;
+}
+
+#more {
+  background: var(--panel);
+  color: var(--ink);
+}
+
+@media (max-width: 700px) {
+  header,
+  footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
