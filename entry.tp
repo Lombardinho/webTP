@@ -1,0 +1,114 @@
+{
+  "api": 10,
+  "version": 1,
+  "name": "WebTP MyInstants",
+  "id": "com.webtp.myinstants",
+  "configuration": {
+    "colorDark": "#F5A623",
+    "colorLight": "#FFD36A",
+    "parentCategory": "audio"
+  },
+  "plugin_start_cmd_windows": "\"%TP_PLUGIN_FOLDER%webTP\\start.bat\"",
+  "plugin_start_cmd_mac": "sh \"%TP_PLUGIN_FOLDER%webTP/start.sh\"",
+  "plugin_start_cmd_linux": "sh \"%TP_PLUGIN_FOLDER%webTP/start.sh\"",
+  "settingsDescription": "Este plugin sobe um painel web no PC. No Touch Portal 4.3+, crie um WebView e use o valor do state URL do painel.\n# Como usar\n1. Celular e PC na mesma rede Wi-Fi.\n2. Se o WebView recusar http, permita conteúdo inseguro nas opções do WebView no app móvel.\n3. A página original do MyInstants no WebView tocaria o som no tablet. Este plugin replica a busca e toca no computador.",
+  "settings": [
+    {
+      "name": "Porta do painel",
+      "type": "number",
+      "default": "17321",
+      "minValue": 1024,
+      "maxValue": 65535
+    },
+    {
+      "name": "Busca inicial",
+      "type": "text",
+      "default": "meme"
+    }
+  ],
+  "categories": [
+    {
+      "id": "com.webtp.myinstants.category",
+      "name": "WebTP MyInstants",
+      "imagepath": "%TP_PLUGIN_FOLDER%webTP/assets/icon.png",
+      "actions": [
+        {
+          "id": "com.webtp.myinstants.action.openBoard",
+          "name": "Abrir painel no computador",
+          "prefix": "MyInstants",
+          "type": "communicate",
+          "tryInline": true,
+          "format": "Abrir o painel MyInstants no navegador do PC"
+        },
+        {
+          "id": "com.webtp.myinstants.action.searchPlay",
+          "name": "Tocar primeiro resultado",
+          "prefix": "MyInstants",
+          "type": "communicate",
+          "tryInline": true,
+          "format": "Buscar {$com.webtp.myinstants.data.query$} e tocar o primeiro som no PC",
+          "data": [
+            {
+              "id": "com.webtp.myinstants.data.query",
+              "type": "text",
+              "label": "Busca",
+              "default": "meme"
+            }
+          ]
+        },
+        {
+          "id": "com.webtp.myinstants.action.playUrl",
+          "name": "Tocar URL do MyInstants",
+          "prefix": "MyInstants",
+          "type": "communicate",
+          "tryInline": true,
+          "format": "Tocar o arquivo {$com.webtp.myinstants.data.mp3$} no PC",
+          "data": [
+            {
+              "id": "com.webtp.myinstants.data.mp3",
+              "type": "text",
+              "label": "URL MP3",
+              "default": "https://www.myinstants.com/media/sounds/tf_nemesis.mp3"
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "com.webtp.myinstants.event.played",
+          "name": "Quando um som tocar no PC",
+          "format": "Quando o último som for $val",
+          "type": "communicate",
+          "valueType": "text",
+          "valueStateId": "com.webtp.myinstants.state.lastSound"
+        }
+      ],
+      "states": [
+        {
+          "id": "com.webtp.myinstants.state.boardUrl",
+          "type": "text",
+          "desc": "URL do painel (rede local)",
+          "default": ""
+        },
+        {
+          "id": "com.webtp.myinstants.state.boardUrls",
+          "type": "text",
+          "desc": "URLs do painel (todas as interfaces)",
+          "default": ""
+        },
+        {
+          "id": "com.webtp.myinstants.state.lastSound",
+          "type": "text",
+          "desc": "Último som tocado",
+          "default": "-"
+        },
+        {
+          "id": "com.webtp.myinstants.state.status",
+          "type": "text",
+          "desc": "Status do plugin WebTP",
+          "default": "Iniciando"
+        }
+      ]
+    }
+  ]
+}
